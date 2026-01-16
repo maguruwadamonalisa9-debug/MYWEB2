@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JoshWebs | Personal Website</title>
+    <meta name="description" content="Joshua's personal website showcasing portfolio, skills, and contact information with integrated chat assistant">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2563eb",
+                        secondary: "#1d4ed8",
+                        accent: "#f59e0b",
+                        dark: "#1f2937",
+                        light: "#f9fafb"
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'mono': ['Fira Code', 'monospace']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.3s ease-out',
+                        'bounce-slow': 'bounce 2s infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(10px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@300;400&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .chat-bubble {
+            border-radius: 20px 20px 20px 0;
+        }
+        
+        .user-bubble {
+            border-radius: 20px 20px 0 20px;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #2563eb;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #2563eb; }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-light text-dark">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">JOSHWEBS</span>
+                    </div>
+                    <a href="#" class="text-2xl font-bold text-primary" onclick="navigateTo('home')">JoshWebs</a>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors" onclick="navigateTo('home')">Home</a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors" onclick="navigateTo('portfolio')">Portfolio</a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors" onclick="navigateTo('about')">About Me</a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors" onclick="navigateTo('contact')">Contact</a>
+                </div>
+                
+                <button class="md:hidden text-gray-700" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 space-y-4">
+                <a href="#" class="block text-gray-700 hover:text-primary font-medium" onclick="navigateTo('home')">Home</a>
+                <a href="#" class="block text-gray-700 hover:text-primary font-medium" onclick="navigateTo('portfolio')">Portfolio</a>
+                <a href="#" class="block text-gray-700 hover:text-primary font-medium" onclick="navigateTo('about')">About Me</a>
+                <a href="#" class="block text-gray-700 hover:text-primary font-medium" onclick="navigateTo('contact')">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="mainContent" class="container mx-auto px-4 py-8">
+        <!-- Home Page (Default) -->
+        <section id="home" class="animate-fade-in">
+            <div class="text-center py-12">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 typewriter">Hello, I'm Joshua</h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">Web Developer & Digital Creator building modern, responsive websites and applications</p>
+                
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <a href="#" class="bg-primary text-white px-8 py-3 rounded-lg font-medium hover:bg-secondary transition-colors" onclick="navigateTo('portfolio')">View My Work</a>
+                    <a href="#" class="border-2 border-primary text-primary px-8 py-3 rounded-lg font-medium hover:bg-primary hover:text-white transition-colors" onclick="navigateTo('contact')">Hire Me</a>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6">
+                        <i class="fas fa-code text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Frontend Development</h3>
+                    <p class="text-gray-600">Creating responsive, interactive websites with HTML, CSS, and JavaScript</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center mb-6">
+                        <i class="fas fa-paint-brush text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">UI/UX Design</h3>
+                    <p class="text-gray-600">Designing user-friendly interfaces with focus on user experience</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                    <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-6">
+                        <i class="fas fa-server text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Backend Solutions</h3>
+                    <p class="text-gray-600">Building server-side applications and database management systems</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-8">Featured Projects</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
+                        <img src="https://picsum.photos/600/400?random=10" alt="E-commerce website project" class="w-full h-64 object-cover" loading="lazy">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Modern E-commerce Store</h3>
+                            <p class="text-gray-600 mb-4">Complete online shopping platform with cart and checkout system</p>
+                            <a href="#" class="text-primary font-medium" onclick="navigateTo('portfolio')">View Project →</a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
+                        <img src="https://picsum.photos/600/400?random=11" alt="Blog platform interface" class="w-full h-64 object-cover" loading="lazy">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Blog Platform</h3>
+                            <p class="text-gray-600 mb-4">Content management system with rich text editor and user management</p>
+                            <a href="#" class="text-primary font-medium" onclick="navigateTo('portfolio')">View Project →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Page -->
+        <section id="portfolio" class="hidden animate-fade-in">
+            <div class="py-8">
+                <h1 class="text-4xl font-bold mb-2">My Portfolio</h1>
+                <p class="text-gray-600 mb-8">Showcase of my recent projects and development work</p>
+                
+                <div class="mb-8">
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <button class="px-4 py-2 bg-primary text-white rounded-lg" onclick="filterPortfolio('all')">All Projects</button>
+                        <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300" onclick="filterPortfolio('web')">Web Development</button>
+                        <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300" onclick="filterPortfolio('design')">UI/UX Design</button>
+                        <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300" onclick="filterPortfolio('fullstack')">Full Stack</button>
+                    </div>
+                </div>
+                
+                <div id="portfolioGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Portfolio items will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Page -->
+        <section id="about" class="hidden animate-fade-in">
+            <div class="py-8">
+                <h1 class="text-4xl font-bold mb-2">About Me</h1>
+                <p class="text-gray-600 mb-8">Get to know me better</p>
+                
+                <div class="grid md:grid-cols-2 gap-12 mb-12">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-6">My Journey</h2>
+                        <p class="text-gray-700 mb-4">I'm Joshua, a passionate web developer who loves creating digital experiences that make a difference. My journey in web development started with simple HTML pages and has evolved into building complex web applications.</p>
+                        <p class="text-gray-700 mb-4">I believe in writing clean, maintainable code and creating interfaces that are not only beautiful but also intuitive and accessible to all users.</p>
+                        <p class="text-gray-700">When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or sharing knowledge with the developer community.</p>
+                    </div>
+                    
+                    <div class="relative">
+                        <img src="https://picsum.photos/500/600?random=12" alt="Joshua working on laptop" class="rounded-xl shadow-lg w-full" loading="lazy">
+                        <div class="absolute -bottom-6 -right-6 bg-primary text-white p-6 rounded-xl shadow-lg">
+                            <p class="text-2xl font-bold">50+ Projects</p>
+                            <p class="text-sm">Completed Successfully</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-12">
+                    <h2 class="text-3xl font-bold mb-8 text-center">My Skills</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mr-4">
+                                    <i class="fab fa-html5 text-orange-500 text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">HTML/CSS</h3>
+                            </div>
+                            <p class="text-gray-600">Semantic HTML and modern CSS with Flexbox/Grid</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center mr-4">
+                                    <i class="fab fa-js text-yellow-500 text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">JavaScript</h3>
+                            </div>
+                            <p class="text-gray-600">ES6+, DOM manipulation, and modern frameworks</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mr-4">
+                                    <i class="fab fa-react text-blue-500 text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">React</h3>
+                            </div>
+                            <p class="text-gray-600">Component-based UI development with hooks</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                                    <i class="fab fa-node-js text-green-600 text-2xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">Node.js</h3>
+                            </div>
+                            <p class="text-gray-600">Server-side JavaScript and API development</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-primary to-secondary text-white p-8 rounded-xl">
+                    <h2 class="text-3xl font-bold mb-4">My Approach</h2>
+                    <p class="text-lg mb-6">"I believe that great websites are built on three pillars: clean code, intuitive design, and exceptional user experience. Every project is an opportunity to create something meaningful."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mr-4">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold">Joshua</p>
+                            <p class="text-sm opacity-90">Web Developer & Creator</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="hidden animate-fade-in">
+            <div class="py-8">
+                <h1 class="text-4xl font-bold mb-2">Contact Me</h1>
+                <p class="text-gray-600 mb-8">Let's discuss your next project</p>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-6">Get in Touch</h2>
+                        
+                        <div class="space-y-6 mb-8">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-primary"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg">Email</h3>
+                                    <p class="text-gray-600">joshwebsinfo@gmail.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg">Phone</h3>
+                                    <p class="text-gray-600">0789932832</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg">Location</h3>
+                                    <p class="text-gray-600">Remote - Available Worldwide</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <h3 class="text-xl font-bold mb-4">Connect with me</h3>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center hover:bg-blue-500 hover:text-white transition-colors">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center hover:bg-blue-700 hover:text-white transition-colors">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center hover:bg-pink-600 hover:text-white transition-colors">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <h3 class="text-lg font-bold mb-3">Response Time</h3>
+                            <p class="text-gray-600 mb-2">I typically respond to emails within 24 hours.</p>
+                            <p class="text-gray-600">For urgent inquiries, please mention "URGENT" in your subject line.</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold mb-6">Send a Message</h2>
+                        <form id="contactForm" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 mb-2">Your Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" placeholder="Enter your name" required>
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-gray-700 mb-2">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" placeholder="your@email.com" required>
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-gray-700 mb-2">Subject</label>
+                                <input type="text" id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" placeholder="Project inquiry" required>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-gray-700 mb-2">Your Message</label>
+                                <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" placeholder="Tell me about your project requirements..." required></textarea>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <input type="checkbox" id="newsletter" class="mr-2">
+                                <label for="newsletter" class="text-gray-700">Subscribe to my newsletter for updates</label>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-secondary transition-colors">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">JW</span>
+                        </div>
+                        <span class="text-xl font-bold">JoshWebs</span>
+                    </div>
+                    <p class="text-gray-400">Creating modern web solutions with clean code and great design.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Navigation</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="navigateTo('home')">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="navigateTo('portfolio')">Portfolio</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="navigateTo('about')">About Me</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="navigateTo('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400">Web Development</li>
+                        <li class="text-gray-400">UI/UX Design</li>
+                        <li class="text-gray-400">Frontend Solutions</li>
+                        <li class="text-gray-400">Website Maintenance</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Stay Updated</h3>
+                    <p class="text-gray-400 mb-4">Get the latest tips and project updates</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="flex-grow px-4 py-2 rounded-l-lg text-dark">
+                        <button class="bg-primary px-4 py-2 rounded-r-lg hover:bg-secondary transition-colors">Subscribe</button>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2">No spam, unsubscribe anytime</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 JoshWebs. All rights reserved.</p>
+                <p class="mt-2">Email: joshuamujakari15@gmail.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Bot -->
+    <div id="chatBot" class="fixed bottom-6 right-6 z-40">
+        <!-- Chat Toggle Button -->
+        <button id="chatToggle" class="w-16 h-16 rounded-full gradient-bg shadow-lg flex items-center justify-center hover:shadow-xl transition-shadow">
+            <i class="fas fa-comment-alt text-white text-2xl"></i>
+            <span id="notificationBadge" class="absolute -top-1 -right-1 w-6 h-6 bg-red-500 rounded-full text-white text-xs flex items-center justify-center hidden">3</span>
+        </button>
+        
+        <!-- Chat Window -->
+        <div id="chatWindow" class="hidden absolute bottom-20 right-0 w-80 md:w-96 bg-white rounded-xl shadow-2xl overflow-hidden">
+            <!-- Chat Header -->
+            <div class="bg-primary text-white p-4">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mr-3">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Josh Assistant</h3>
+                            <p class="text-sm opacity-90">Online</p>
+                        </div>
+                    </div>
+                    <button id="closeChat" class="text-white hover:text-gray-200">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Chat Messages -->
+            <div id="chatMessages" class="h-96 overflow-y-auto p-4 space-y-4">
+                <!-- Messages will be dynamically added here -->
+            </div>
+            
+            <!-- Chat Input -->
+            <div class="border-t p-4">
+                <div class="flex">
+                    <input type="text" id="chatInput" placeholder="Type your message..." class="flex-grow px-4 py-2 border rounded-l-lg focus:outline-none focus:border-primary">
+                    <button id="sendMessage" class="bg-primary text-white px-4 py-2 rounded-r-lg hover:bg-secondary transition-colors">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="mt-2 text-xs text-gray-500">
+                    <p>Try asking: "What services do you offer?" or "Show me your portfolio"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Define data at the beginning
+        const portfolioItems = [
+            {
+                "id": 1,
+                "title": "E-commerce Store",
+                "category": "web",
+                "description": "Complete online shopping platform with cart, checkout, and payment integration",
+                "image": "https://picsum.photos/400/300?random=13",
+                "technologies": ["HTML/CSS", "JavaScript", "React", "Node.js"]
+            },
+            {
+                "id": 2,
+                "title": "Blog Platform",
+                "category": "fullstack",
+                "description": "Content management system with rich text editor and user authentication",
+                "image": "https://picsum.photos/400/300?random=14",
+                "technologies": ["React", "Express", "MongoDB", "Tailwind CSS"]
+            },
+            {
+                "id": 3,
+                "title": "Portfolio Website",
+                "category": "web",
+                "description": "Responsive portfolio website with dark mode and animated elements",
+                "image": "https://picsum.photos/400/300?random=15",
+                "technologies": ["HTML", "CSS", "JavaScript", "GSAP"]
+            },
+            {
+                "id": 4,
+                "title": "Task Management App",
+                "category": "fullstack",
+                "description": "Productivity application with drag-drop tasks and team collaboration",
+                "image": "https://picsum.photos/400/300?random=16",
+                "technologies": ["Vue.js", "Firebase", "Tailwind CSS"]
+            },
+            {
+                "id": 5,
+                "title": "Weather Dashboard",
+                "category": "web",
+                "description": "Real-time weather application with location-based forecasts",
+                "image": "https://picsum.photos/400/300?random=17",
+                "technologies": ["JavaScript", "API Integration", "Chart.js"]
+            },
+            {
+                "id": 6,
+                "title": "UI Design System",
+                "category": "design",
+                "description": "Complete design system with components library and documentation",
+                "image": "https://picsum.photos/400/300?random=18",
+                "technologies": ["Figma", "Storybook", "Design Tokens"]
+            }
+        ];
+
+        const chatResponses = {
+            "greetings": ["Hello! I'm Josh Assistant. How can I help you today?", "Hi there! What can I do for you?", "Welcome to JoshWebs! How can I assist you?"],
+            "services": ["I offer web development, UI/UX design, and full-stack development services. Check my portfolio for examples.", "My services include frontend development, responsive design, and backend solutions. What are you looking for?"],
+            "portfolio": ["You can view my portfolio by clicking the Portfolio link in the navigation or telling me which type of projects you're interested in.", "I have projects in web development, full-stack applications, and UI design. Which category interests you?"],
+            "contact": ["You can contact me at joshuamujakari15@gmail.com or use the contact form on the Contact page.", "Feel free to email me at joshuamujakari15@gmail.com or use the contact form for project inquiries."],
+            "about": ["I'm Joshua, a web developer passionate about creating digital experiences. Check the About page for more details.", "I specialize in modern web development with focus on clean code and great user experience."],
+            "default": ["I'm not sure I understand. You can ask me about services, portfolio, contact information, or about me.", "Could you rephrase that? I can help with information about my work or how to get in touch."]
+        };
+
+        // Navigation function
+        function navigateTo(page) {
+            event.preventDefault();
+            
+            // Hide all sections
+            document.querySelectorAll('main section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(page).classList.remove('hidden');
+            
+            // Update active navigation
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('text-primary', 'font-bold');
+                link.classList.add('text-gray-700', 'font-medium');
+            });
+            
+            // Update mobile menu if open
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Load portfolio if needed
+            if (page === 'portfolio') {
+                loadPortfolioItems('all');
+            }
+            
+            // Initialize chat if needed
+            if (page === 'home' && !chatInitialized) {
+                initializeChat();
+                chatInitialized = true;
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Portfolio filtering
+        function filterPortfolio(category) {
+            loadPortfolioItems(category);
+            
+            // Update button styles
+            document.querySelectorAll('#portfolio button').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            // Highlight active button
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-primary', 'text-white');
+        }
+
+        // Load portfolio items
+        function loadPortfolioItems(category) {
+            const portfolioGrid = document.getElementById('portfolioGrid');
+            portfolioGrid.innerHTML = '';
+            
+            const filteredItems = category === 'all' 
+                ? portfolioItems 
+                : portfolioItems.filter(item => item.category === category);
+            
+            filteredItems.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'bg-white rounded-xl overflow-hidden shadow-lg card-hover';
+                itemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold">${item.title}</h3>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full">${item.category}</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">${item.description}</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${item.technologies.map(tech => `<span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded">${tech}</span>`).join('')}
+                        </div>
+                        <button class="text-primary font-medium hover:text-secondary" onclick="viewProject(${item.id})">View Details →</button>
+                    </div>
+                `;
+                portfolioGrid.appendChild(itemElement);
+            });
+        }
+
+        // View project details
+        function viewProject(id) {
+            const project = portfolioItems.find(item => item.id === id);
+            if (project) {
+                alert(`Project: ${project.title}\n\n${project.description}\n\nTechnologies: ${project.technologies.join(', ')}`);
+            }
+        }
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            const newsletter = document.getElementById('newsletter').checked;
+            
+            // In a real application, you would send this data to a server
+            alert(`Thank you, ${name}! Your message has been sent to joshuamujakari15@gmail.com. I'll respond within 24 hours.${newsletter ? ' You have been subscribed to the newsletter.' : ''}`);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Chat functionality
+        let chatInitialized = false;
+        let unreadMessages = 3;
+
+        function initializeChat() {
+            const chatToggle = document.getElementById('chatToggle');
+            const chatWindow = document.getElementById('chatWindow');
+            const closeChat = document.getElementById('closeChat');
+            const sendMessage = document.getElementById('sendMessage');
+            const chatInput = document.getElementById('chatInput');
+            const chatMessages = document.getElementById('chatMessages');
+            const notificationBadge = document.getElementById('notificationBadge');
+
+            // Add welcome message
+            addChatMessage("Hello! I'm Josh Assistant. How can I help you today?", "bot");
+
+            // Toggle chat window
+            chatToggle.addEventListener('click', () => {
+                chatWindow.classList.toggle('hidden');
+                if (!chatWindow.classList.contains('hidden')) {
+                    // Clear notifications when opening chat
+                    unreadMessages = 0;
+                    notificationBadge.classList.add('hidden');
+                }
+            });
+
+            // Close chat
+            closeChat.addEventListener('click', () => {
+                chatWindow.classList.add('hidden');
+            });
+
+            // Send message on button click
+            sendMessage.addEventListener('click', sendChatMessage);
+
+            // Send message on Enter key
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendChatMessage();
+                }
+            });
+
+            function sendChatMessage() {
+                const message = chatInput.value.trim();
+                if (message) {
+                    // Add user message
+                    addChatMessage(message, "user");
+                    
+                    // Clear input
+                    chatInput.value = '';
+                    
+                    // Simulate bot response
+                    setTimeout(() => {
+                        const response = generateBotResponse(message);
+                        addChatMessage(response, "bot");
+                    }, 1000);
+                }
+            }
+
+            function addChatMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+                
+                const bubbleClass = sender === 'user' ? 'user-bubble bg-primary text-white' : 'chat-bubble bg-gray-100 text-gray-800';
+                
+                messageDiv.innerHTML = `
+                    <div class="max-w-[80%] ${bubbleClass} p-3">
+                        <p>${text}</p>
+                        <span class="text-xs opacity-70 mt-1 block">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                    </div>
+                `;
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                
+                // Add notification if chat is closed
+                if (chatWindow.classList.contains('hidden') && sender === 'bot') {
+                    unreadMessages++;
+                    notificationBadge.textContent = unreadMessages;
+                    notificationBadge.classList.remove('hidden');
+                }
+            }
+
+            function generateBotResponse(userMessage) {
+                const message = userMessage.toLowerCase();
+                
+                if (message.includes('hello') || message.includes('hi') || message.includes('hey')) {
+                    return chatResponses.greetings[Math.floor(Math.random() * chatResponses.greetings.length)];
+                } else if (message.includes('service') || message.includes('what do you do') || message.includes('offer')) {
+                    return chatResponses.services[Math.floor(Math.random() * chatResponses.services.length)];
+                } else if (message.includes('portfolio') || message.includes('work') || message.includes('project')) {
+                    return chatResponses.portfolio[Math.floor(Math.random() * chatResponses.portfolio.length)];
+                } else if (message.includes('contact') || message.includes('email') || message.includes('joshuamujakari15')) {
+                    return chatResponses.contact[Math.floor(Math.random() * chatResponses.contact.length)];
+                } else if (message.includes('about') || message.includes('who are you') || message.includes('joshua')) {
+                    return chatResponses.about[Math.floor(Math.random() * chatResponses.about.length)];
+                } else {
+                    return chatResponses.default[Math.floor(Math.random() * chatResponses.default.length)];
+                }
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load portfolio items
+            loadPortfolioItems('all');
+            
+            // Initialize chat
+            initializeChat();
+            chatInitialized = true;
+            
+            // Add some initial chat notifications
+            setTimeout(() => {
+                document.getElementById('notificationBadge').classList.remove('hidden');
+            }, 2000);
+        });
+
+        // Prevent default anchor behavior
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'A') {
+                const href = e.target.getAttribute('href');
+                if (href === '#' || href.startsWith('javascript:')) {
+                    e.preventDefault();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
